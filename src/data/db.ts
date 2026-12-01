@@ -1,4 +1,6 @@
-export const db = [
+import type { GuitarItem } from "../types";
+
+export const db: GuitarItem[] = [
   {
     id: 1,
     name: "Lukather",

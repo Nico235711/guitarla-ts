@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
+import type { CartItem, GuitarItem } from "../types";
 
 const MAX_ITEMS = 5
 const MIN_ITEMS = 1
 
-function getCartStorage() {
-  return JSON.parse(localStorage.getItem("cart-guitar")) || []
+function getCartStorage(): CartItem[] {
+  const cartLS = localStorage.getItem("cart-guitar")
+  return cartLS ? JSON.parse(cartLS) : []
 }
 
 export function useCart() {
@@ -12,7 +14,7 @@ export function useCart() {
   useEffect(() => {
     localStorage.setItem("cart-guitar", JSON.stringify(cart))
   }, [cart]);
-  const handleAddToCart = (item) => {
+  const handleAddToCart = (item: GuitarItem) => {
     if (cart.some((guitar) => guitar.id === item.id)) {
       const updatedCart = cart.map((guitar) =>
         guitar.id === item.id && guitar.quantity < MAX_ITEMS
@@ -24,10 +26,10 @@ export function useCart() {
       setCart([...cart, { ...item, quantity: 1 }]);
     }
   };
-  const handleRemoveFromCart = (id) => {
+  const handleRemoveFromCart = (id: CartItem["id"]) => {
     setCart(prevCart => prevCart.filter(guitar => guitar.id !== id))
   }
-  const handleIncreaseQuantity = (id) => {
+  const handleIncreaseQuantity = (id: CartItem["id"]) => {
     setCart(prevCart => {
       const updatedCart = prevCart.map(guitar => 
         guitar.id === id && guitar.quantity < MAX_ITEMS
@@ -37,7 +39,7 @@ export function useCart() {
       return updatedCart
     });
   };
-  const handleDecreaseQuantity = (id) => {
+  const handleDecreaseQuantity = (id: CartItem["id"]) => {
     setCart(prevCart => {
       const updatedCart = prevCart.map(guitar => 
         guitar.id === id && guitar.quantity > MIN_ITEMS

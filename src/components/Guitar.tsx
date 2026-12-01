@@ -1,4 +1,11 @@
-export function Guitar({ guitar, onAddToCart }) {
+import type { GuitarItem } from "../types";
+
+type GuitarProps = {
+  guitar: GuitarItem
+  onAddToCart: (item: GuitarItem) => void
+}
+
+export function Guitar({ guitar, onAddToCart }: GuitarProps) {
   return (
     <div className="col-md-6 col-lg-4 my-4 row align-items-center">
       <div className="col-4">

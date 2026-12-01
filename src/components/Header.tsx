@@ -1,10 +1,20 @@
+import type { CartItem } from "../types";
+
+type HeaderProps = {
+  cart: CartItem[]
+  onRemoveFromCart: (id: CartItem["id"]) => void
+  onIncreaseQuantity: (id: CartItem["id"]) => void
+  onDecreaseQuantity: (id: CartItem["id"]) => void
+  onCleanCart: () => void
+}
+
 export function Header({
   cart,
   onRemoveFromCart,
   onIncreaseQuantity,
   onDecreaseQuantity,
   onCleanCart,
-}) {
+}: HeaderProps) {
   const total = cart.reduce(
     (accu, item) => accu + item.price * item.quantity,
     0,
